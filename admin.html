@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>MINI MOTORS — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <div id="dashboard-view" class="admin-shell" hidden>
+    <header class="topbar">
+      <a class="admin-wordmark" href="/admin">MINI <b>MOTORS</b><small>STORE ADMIN</small></a>
+      <div class="topbar-user"><span id="admin-email"></span><button class="button button-outline" id="logout-button" type="button">SIGN OUT</button></div>
+    </header>
+    <div class="admin-layout">
+      <aside class="sidebar" aria-label="Admin navigation">
+        <p class="eyebrow">MANAGE STORE</p>
+        <button class="nav-item active" data-page="overview">Overview</button>
+        <button class="nav-item" data-page="products">Products</button>
+        <button class="nav-item" data-page="inventory">Inventory</button>
+        <button class="nav-item" data-page="orders">Orders</button>
+        <button class="nav-item" data-page="settings">Store settings</button>
+        <a class="store-link" href="/">View public store ↗</a>
+      </aside>
+
+      <div class="admin-main">
+        <div class="toast" id="toast" role="status" hidden></div>
+        <section class="admin-page" id="page-overview">
+          <div class="page-heading"><div><p class="eyebrow">STORE PULSE</p><h1>Overview</h1></div><button class="button button-outline" data-refresh>REFRESH</button></div>
+          <div class="stats-grid" id="overview-stats"></div>
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent orders</h2></div><button class="text-button" data-page="orders">All orders →</button></div><div id="recent-orders" class="table-wrap"></div></section>
+          <section class="panel notice-panel" id="sample-data-notice" hidden><b>Sample products are still in the catalogue.</b><span>Replace them with verified product and inventory details before accepting customer orders.</span></section>
+        </section>
+
+        <section class="admin-page" id="page-products" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CATALOGUE</p><h1>Products</h1></div><button class="button button-red" id="new-product-button">ADD PRODUCT +</button></div>
+          <section class="panel editor-panel" id="product-editor" hidden>
+            <div class="panel-heading"><div><p class="eyebrow">PRODUCT DETAILS</p><h2 id="product-editor-title">Add a product</h2></div><button class="icon-button" id="cancel-product-edit" type="button" aria-label="Close product editor">×</button></div>
+            <form id="product-form" class="form-grid">
+              <input name="id" type="hidden">
+              <input name="currentImage" type="hidden">
+              <label class="span-2">Product name<input name="name" required maxlength="150" placeholder="Porsche 911 GT3 RS"></label>
+              <label>Vehicle brand<input name="vehicleMake" required maxlength="100" placeholder="Porsche"></label>
+              <label>Car model<input name="modelName" required maxlength="150" placeholder="911 GT3 RS"></label>
+              <label>Scale<select name="scale" required><option value="">Select scale</option><option>1:18</option><option>1:24</option><option>1:32</option><option>1:36</option><option>1:43</option><option>1:64</option></select></label>
+              <label>Car category<select name="type" required><option value="">Select category</option><option>Sports Car</option><option>Supercar</option><option>Vintage Car</option><option>Classic</option><option>JDM</option><option>SUV &amp; Off-Road</option><option>Racing</option><option>Sedan</option><option>Pickup Truck</option></select></label>
+              <label>Model manufacturer <span>Optional</span><input name="modelMaker" maxlength="100" placeholder="Optional"></label>
+              <label>Price (BDT)<input name="price" type="number" min="0" max="100000000" step="1" required></label>
+              <label id="initial-stock-field">Initial stock<input name="stockQuantity" type="number" min="0" max="100000000" step="1" value="0"></label>
+              <label class="span-2">Product description<textarea name="description" rows="3" maxlength="3000" placeholder="Details for collectors"></textarea></label>
+              <label class="span-2">Product image <span id="image-help">JPEG, PNG or WebP · up to 4 MB</span><input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <div class="image-preview-row span-2"><img id="product-image-preview" alt="Selected product preview" hidden><span id="current-image-label">Choose a product image to upload.</span></div>
+              <label class="check-label"><input name="featured" type="checkbox"> Featured product</label>
+              <label class="check-label arrivals-check"><input name="newArrival" type="checkbox"> Show in New Arrivals</label>
+              <label class="check-label"><input name="isSample" type="checkbox"> Sample placeholder — never for sale</label>
+              <label class="check-label"><input name="isActive" type="checkbox" checked> Available on public store</label>
+              <p class="form-note span-2" id="product-form-note">New products are added as real inventory listings.</p>
+              <div class="form-actions span-2"><button class="button button-red" type="submit">SAVE PRODUCT</button><button class="button button-outline" id="cancel-product-edit-bottom" type="button">CANCEL</button></div>
+            </form>
+          </section>
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">ALL LISTINGS</p><h2>Product catalogue</h2></div><input id="product-search" class="table-search" type="search" placeholder="Search products"></div><div id="products-table" class="table-wrap"></div></section>
+        </section>
+
+        <section class="admin-page" id="page-inventory" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STOCK CONTROL</p><h1>Inventory</h1></div><button class="button button-outline" data-refresh>REFRESH</button></div>
+          <div class="inventory-summary" id="inventory-summary"></div>
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CURRENT QUANTITIES</p><h2>Stock levels</h2></div><select id="inventory-filter"><option value="all">All active products</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div><div id="inventory-table" class="table-wrap"></div></section>
+        </section>
+
+        <section class="admin-page" id="page-orders" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CUSTOMER ORDERS</p><h1>Orders</h1></div><select id="order-filter"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div>
+          <section class="panel"><div id="orders-table" class="table-wrap"></div></section>
+          <section class="panel order-detail-panel" id="order-detail-panel" hidden><div class="panel-heading"><div><p class="eyebrow">ORDER DETAILS</p><h2 id="order-detail-title"></h2></div><button class="icon-button" id="close-order-detail" type="button" aria-label="Close order details">×</button></div><div id="order-detail-content"></div></section>
+        </section>
+
+        <section class="admin-page" id="page-settings" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STORE CONFIGURATION</p><h1>Settings</h1></div></div>
+          <section class="panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">CUSTOMER CHECKOUT</p><h2>Store details & delivery</h2></div></div>
+            <form id="settings-form" class="form-grid">
+              <label>Store name<input name="storeName" required maxlength="100"></label>
+              <label>Contact phone<input name="contactPhone" maxlength="30"></label>
+              <label class="span-2">Contact email<input name="contactEmail" type="email" maxlength="254"></label>
+              <label>Flat delivery fee (BDT)<input name="deliveryChargeBdt" type="number" min="0" max="100000000" step="1" placeholder="Leave blank to keep checkout disabled"></label>
+              <p class="settings-hint span-2">The fee is stored with each new order. Changing it does not change existing orders. Leave it blank until a real fee has been decided; zero means free delivery.</p>
+              <div class="form-actions span-2"><button class="button button-red" type="submit">SAVE SETTINGS</button></div>
+            </form>
+          </section>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

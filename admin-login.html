@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin login — MINI MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin-login.js" defer></script>
+</head>
+<body>
+  <main class="login-view">
+    <form id="admin-login-form" class="login-card" autocomplete="on">
+      <a class="admin-wordmark" href="/">MINI <b>MOTORS</b></a>
+      <p class="eyebrow">PRIVATE STORE ACCESS</p>
+      <h1>Admin <em>login.</em></h1>
+      <label>Admin email<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="72"></label>
+      <button class="button button-red" type="submit">SIGN IN</button>
+      <p class="message" id="admin-login-message" role="alert" aria-live="polite"></p>
+      <a class="back-link" href="/">← Return to MINI MOTORS</a>
+    </form>
+  </main>
+</body>
+</html>

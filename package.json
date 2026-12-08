@@ -1,0 +1,26 @@
+{
+  "name": "mini-motors-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MINI MOTORS diecast store frontend and Express API",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --env-file-if-exists=.env --watch server/index.js",
+    "test": "node --test tests/*.test.js",
+    "admin:create": "node server/createAdmin.js",
+    "backup": "node server/backupCli.js create",
+    "backup:verify": "node server/backupCli.js verify",
+    "backup:restore": "node server/backupCli.js restore"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.1.0",
+    "nodemailer": "^10.6.4",
+    "sharp": "^0.35.6"
+  }
+}

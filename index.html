@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="Explore miniature diecast model cars at MINI MOTORS. Collect · Display · Enjoy.">
+  <title>MINI MOTORS — Diecast Model Cars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/catalog.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8.8 2.1Z"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-compare" viewBox="0 0 24 24"><path d="M8 4H4v16h4M16 4h4v16h-4M9 8h6M9 12h6M9 16h6"/></symbol>
+  </svg>
+ 
+  <div class="announcement-bar">
+    <span id="public-store-name">MINI MOTORS</span><i></i><span>COLLECT · DISPLAY · ENJOY</span>
+  </div>
+  <header class="site-header">
+    <a class="brand-logo" href="#home" data-go="home" aria-label="MINI MOTORS home"><img src="assets/1000107902.png" alt="MINI MOTORS · Diecast Cars"></a>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#home" data-go="home">Home</a>
+      <a href="#shop" data-go="shop">Shop</a>
+      <a href="#featured-products" data-home-anchor="featured-products">Featured</a>
+      <a href="#scale-guide" data-home-anchor="scale-guide">Scale guide</a>
+      <a href="#about" data-home-anchor="about">About us</a>
+      <a id="header-store-contact" href="#footer-contact" data-home-anchor="footer-contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <div class="header-search">
+        <svg class="icon"><use href="#icon-search"></use></svg>
+        <input id="global-search" type="search" placeholder="Search models" autocomplete="off" aria-label="Search products">
+        <div class="search-suggestions" id="search-suggestions" hidden></div>
+      </div>
+      <button class="header-icon" id="open-wishlist" aria-label="Open wishlist"><svg class="icon"><use href="#icon-heart"></use></svg><span class="header-count" id="wishlist-count">0</span></button>
+      <button class="header-icon" id="open-bag" aria-label="Open shopping bag"><svg class="icon"><use href="#icon-bag"></use></svg><span class="header-count" id="bag-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="catalog-api-error" class="catalog-api-error" role="alert" hidden>
+      <span>The catalogue could not load. Make sure the MINI MOTORS server is running, then retry.</span>
+      <button id="retry-catalog" class="button button-dark" type="button">RETRY</button>
+    </div>
+    <div class="page home-page" id="home-page">
+      <section class="hero">
+        <div class="hero-photo" role="img" aria-label="Miniature diecast cars arranged in a collector's parking display"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+          <p class="kicker"><span></span> MINI MOTORS · DIECAST COLLECTIBLES</p>
+          <h1>YOUR NEXT COLLECTIBLE<br>IS <em>WAITING.</em></h1>
+          <p>Discover miniature versions of automotive legends.</p>
+          <div class="hero-actions"><a class="button button-red" href="#shop" data-go="shop">EXPLORE COLLECTION <svg class="icon"><use href="#icon-arrow"></use></svg></a><a class="button button-ghost" href="#shop?new=1" data-filter-link="new">SHOP NEW ARRIVALS <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+          <small class="hero-note">Sample catalogue · Replace with verified products, prices and photography</small>
+        </div>
+        <div class="hero-index"><span>01</span><i></i><span>COLLECT · DISPLAY · ENJOY</span></div>
+      </section>
+
+      <section class="section product-section" id="new-arrivals">
+        <div class="section-heading"><div><p class="eyebrow">JUST INTO THE GARAGE</p><h2>NEW <em>ARRIVALS.</em></h2></div><a class="section-link" href="#shop?new=1" data-filter-link="new">SHOP NEW ARRIVALS <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+        <div class="product-grid product-grid-home" id="new-arrivals-grid"></div>
+        <div class="home-catalog-cta"><a class="button button-outline" href="#shop" data-go="shop">VIEW ALL PRODUCTS <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+      </section>
+
+      <section class="section product-section" id="featured-products">
+        <div class="section-heading"><div><p class="eyebrow">CHOSEN FOR YOUR COLLECTION</p><h2>FEATURED <em>PRODUCTS.</em></h2></div><a class="section-link" href="#shop" data-go="shop">SHOP ALL PRODUCTS <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+        <div class="product-grid product-grid-home" id="featured-products-grid"></div>
+        <div class="home-catalog-cta"><a class="button button-outline" href="#shop" data-go="shop">VIEW ALL PRODUCTS <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+      </section>
+
+      <section class="section scale-section" id="scale-guide">
+        <div class="section-heading"><div><p class="eyebrow">FIND YOUR FIT</p><h2>DISCOVER <em>BY SCALE.</em></h2></div><a class="section-link" href="#scale-guide">SCALE GUIDE <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+        <p class="section-intro">Choose a scale to browse matching diecast models.</p>
+        <div class="scale-grid" id="scale-grid"></div>
+        <div class="home-catalog-cta"><a class="button button-outline" href="#shop" data-go="shop">VIEW ALL PRODUCTS <svg class="icon"><use href="#icon-arrow"></use></svg></a></div>
+      </section>
+
+      <section class="section trust-section" id="about">
+        <div class="section-heading"><div><p class="eyebrow">THE MINI MOTORS PROMISE</p><h2>COLLECT WITH <em>CONFIDENCE.</em></h2></div></div>
+        <div class="trust-grid">
+          <article><span>01</span><h3>Carefully selected</h3><p>We focus on miniature model cars for collectors and enthusiasts.</p></article>
+          <article><span>02</span><h3>Secure packing</h3><p>Orders are packed with care for delivery.</p></article>
+          <article><span>03</span><h3>Easy to order</h3><p>Clear product details help you choose the right model.</p></article>
+          <article><span>04</span><h3>Here to help</h3><p>Contact MINI MOTORS if you have a question about a listing.</p></article>
+        </div>
+      </section>
+
+
+      <section class="section scale-note" id="scale-guide-details"><p class="eyebrow">A QUICK SCALE NOTE</p><p><strong>A 1:64 model is smaller than a 1:18 model.</strong> The second number tells how many times smaller the miniature is than the full-size car; a lower second number means a larger model.</p></section>
+
+    </div>
+
+    <section class="page shop-page" id="shop-page" hidden>
+      <div class="shop-page-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span>›</span><span>Shop</span></nav>
+        <div class="shop-heading"><div><p class="eyebrow">THE MINI MOTORS CATALOGUE</p><h1>SHOP ALL <em>DIECAST CARS.</em></h1><p>Find your favourite miniature cars from our sample collection.</p></div><span class="sample-pill">DEMO INVENTORY</span></div>
+        <div class="shop-search-row"><label class="shop-search"><svg class="icon"><use href="#icon-search"></use></svg><input id="shop-search" type="search" placeholder="Search model, brand or scale" autocomplete="off"><button id="clear-search" aria-label="Clear search"><svg class="icon"><use href="#icon-close"></use></svg></button></label><button class="filter-launch" id="mobile-filter-open"><svg class="icon"><use href="#icon-filter"></use></svg> FILTER <span id="mobile-filter-count" hidden>0</span></button></div>
+        <div class="catalog-layout">
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <div><strong id="result-count">0</strong><span> models</span><div class="active-filter-summary" id="active-filter-summary"></div></div>
+              <div class="catalog-tools">
+                <label class="sort-control">Sort by <select id="sort-select"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+                <div class="view-toggle" role="group" aria-label="Product layout"><button class="view-button active" data-view="grid" aria-label="Grid view"><svg class="icon"><use href="#icon-grid"></use></svg></button><button class="view-button" data-view="list" aria-label="List view"><svg class="icon"><use href="#icon-list"></use></svg></button></div>
+              </div>
+            </div>
+            <div class="active-chips" id="active-chips"></div>
+            <div class="product-grid shop-product-grid" id="shop-product-grid"></div>
+            <div class="empty-state" id="shop-empty" hidden><span>⌕</span><h2>No models found</h2><p>Try changing your search or removing a filter.</p><button class="button button-outline" id="empty-clear">CLEAR FILTERS</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page product-page" id="product-page" hidden>
+      <div class="product-page-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span>›</span><a href="#shop" data-go="shop">Shop</a><span>›</span><span id="product-crumb"></span></nav>
+        <div class="product-detail-layout">
+          <div class="product-gallery"><div class="product-gallery-main product-main-image" id="product-gallery-main"></div><div class="product-thumbnails" id="product-thumbnails"></div></div>
+          <div class="product-detail-info" id="product-detail-info"></div>
+        </div>
+        <section class="spec-section"><div class="section-heading"><div><p class="eyebrow">WHAT WE KNOW</p><h2>MODEL <em>DETAILS.</em></h2></div></div><div class="spec-table" id="spec-table"></div><p class="sample-detail-note">These are sample listing details. Replace with verified product information before sale.</p></section>
+        <section class="related-section"><div class="section-heading"><div><p class="eyebrow">KEEP EXPLORING</p><h2>SIMILAR <em>MODELS.</em></h2></div></div><div class="product-grid related-grid" id="related-grid"></div></section>
+        <section class="recent-section" id="recent-section"><div class="section-heading"><div><p class="eyebrow">BACK ON YOUR RADAR</p><h2>RECENTLY <em>VIEWED.</em></h2></div></div><div class="product-grid related-grid" id="recent-grid"></div></section>
+      </div>
+    </section>
+
+    <section class="page checkout-page" id="checkout-page" hidden>
+      <div class="checkout-inner">
+        <nav class="breadcrumbs"><a href="#home" data-go="home">Home</a><span>›</span><span>Checkout</span></nav>
+        <div class="checkout-heading"><p class="eyebrow">CASH ON DELIVERY</p><h1>DELIVERY <em>DETAILS.</em></h1><p>Your total is confirmed by the store before your order is saved.</p></div>
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkout-form">
+            <label>Full name<input name="name" autocomplete="name" required></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="10" maxlength="30" required></label>
+            <label class="wide">Email <span>Optional</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+            <label class="wide">Delivery address<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+            <label>District / city<input name="city" autocomplete="address-level2" required></label>
+            <label>Order notes <span>Optional</span><textarea name="notes" rows="2"></textarea></label>
+            <fieldset class="wide"><legend>Payment method</legend><label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label></fieldset>
+            <p class="checkout-preview-note wide" id="checkout-note">Pay in cash when your order is delivered.</p>
+            <button class="button button-red wide" type="submit">PLACE ORDER <svg class="icon"><use href="#icon-arrow"></use></svg></button>
+            <p class="checkout-message wide" id="checkout-message" aria-live="polite"></p>
+          </form>
+          <aside class="checkout-summary"><h2>ORDER SUMMARY</h2><div id="checkout-items"></div><div class="checkout-total"><span>Subtotal</span><strong id="checkout-subtotal">৳0</strong></div><div class="checkout-total"><span>Delivery</span><strong id="checkout-delivery">To be confirmed</strong></div><div class="checkout-total checkout-grand-total"><span>Total</span><strong id="checkout-grand-total">To be confirmed</strong></div></aside>
+        </div>
+      </div>
+    </section>
+    <section class="page order-confirmation-page" id="order-confirmation-page" hidden>
+      <div class="order-confirmation-card">
+        <p class="eyebrow">MINI MOTORS · ORDER RECEIVED</p>
+        <h1>THANK <em>YOU.</em></h1>
+        <p id="confirmation-state">Checking your order reference…</p>
+        <div class="order-reference"><span>ORDER NUMBER</span><strong id="confirmation-order-number"></strong></div>
+        <p id="confirmation-total"></p>
+        <p>Keep this order number for your records. The store will confirm delivery details with you.</p>
+        <a class="button button-red" href="#shop" data-go="shop">CONTINUE SHOPPING</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand-logo footer-logo" href="#home" data-go="home"><img src="assets/1000107902.png" alt="MINI MOTORS"></a><p>Diecast model cars for people who love the details.<br>Collect · Display · Enjoy.</p></div>
+      <div class="footer-column"><h2>EXPLORE</h2><a href="#home" data-go="home">Home</a><a href="#shop" data-go="shop">Shop</a><a href="#featured-products" data-home-anchor="featured-products">Featured</a><a href="#scale-guide" data-home-anchor="scale-guide">Scale guide</a><a href="#about" data-home-anchor="about">About us</a></div>
+      <div class="footer-column"><h2>SHOPPING INFO</h2><a href="#shop" data-go="shop">Ordering information</a><a id="delivery-info-link" href="#footer-contact" data-home-anchor="footer-contact">Delivery information</a><a id="returns-info-link" href="#footer-contact" data-home-anchor="footer-contact">Returns and FAQs</a></div>
+      <div class="footer-column" id="footer-contact"><h2>CONTACT</h2><a id="footer-store-email" hidden></a><a id="footer-store-phone" hidden></a><a href="https://www.facebook.com/profile.php?id=61597467114404" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/minimotors_bd/" target="_blank" rel="noopener noreferrer">Instagram</a><span>Bangladesh</span></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 <b id="footer-store-name">MINI MOTORS</b></span><span id="footer-catalog-status">DEMO CATALOGUE · SAMPLE DATA</span><a href="assets/IMAGE-CREDITS.md">Image credits</a></div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/8801330910019?text=Hi%20MINI%20MOTORS%2C%20I%27d%20like%20to%20ask%20about%20your%20diecast%20cars." target="_blank" rel="noopener noreferrer" aria-label="Chat with MINI MOTORS on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.1 8.1 0 0 1-12 7.1L3 20l1.2-5A8.1 8.1 0 1 1 20.2 11.8Z"/><path d="M8.1 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4-.1.6.4.8 1 1.5 1.8 2 .2.1.4.1.6-.1l.8-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.8 1.6-.5.5-1.2.7-1.8.6-.6-.1-1.4-.4-2.4-.9-1.3-.7-2.4-1.8-3.1-2.8-.7-1-1.1-2-1.1-2.8 0-.7.3-1.3.6-1.7Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="wishlist-drawer side-drawer" id="wishlist-drawer" aria-label="Wishlist" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">SAVED FOR LATER</p><h2>MY WISHLIST <span id="wishlist-drawer-count">(0)</span></h2></div><button class="icon-close" data-close-drawer aria-label="Close wishlist"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div class="drawer-items" id="wishlist-items"></div><div class="drawer-empty" id="wishlist-empty"><span>♡</span><h3>Your wishlist is empty</h3><p>Save a model with the heart button to keep it here.</p></div></aside>
+  <aside class="bag-drawer side-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>SHOPPING BAG <span id="bag-drawer-count">(0)</span></h2></div><button class="icon-close" data-close-drawer aria-label="Close shopping bag"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div class="drawer-items" id="bag-items"></div><div class="drawer-empty" id="bag-empty"><span>▱</span><h3>Your bag is empty</h3><p>Explore the catalogue to find your next miniature.</p></div><div class="bag-summary" id="bag-summary"><div><span>Sample subtotal</span><strong id="bag-subtotal">৳0</strong></div><p>Delivery charge to be confirmed.</p><button class="button button-red" id="bag-checkout">CONTINUE TO CHECKOUT <svg class="icon"><use href="#icon-arrow"></use></svg></button></div></aside>
+  <aside class="filter-drawer side-drawer" id="mobile-filter-drawer" aria-label="Product filters" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">REFINE THE CATALOGUE</p><h2>FILTER MODELS</h2></div><button class="icon-close" data-close-drawer aria-label="Close filters"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div class="mobile-filter-groups" id="mobile-filter-groups"></div><div class="filter-drawer-footer"><button class="clear-button" id="mobile-filter-clear">CLEAR FILTERS</button><button class="button button-red" id="mobile-filter-apply">APPLY FILTERS</button></div></aside>
+  <div class="quick-view-overlay" id="quick-view-overlay"></div>
+  <section class="quick-view-modal" id="quick-view-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="quick-view-name" tabindex="-1"></section>
+  <section class="compare-modal" id="compare-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="compare-title" tabindex="-1"><div class="compare-modal-head"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="compare-title">COMPARE MODELS</h2></div><button class="icon-close" id="close-compare" aria-label="Close comparison"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div class="compare-table-wrap" id="compare-table-wrap"></div></section>
+  <div class="compare-bar" id="compare-bar" hidden><span><b id="compare-count">0</b> selected to compare</span><button class="clear-button" id="clear-compare">CLEAR</button><button class="button button-red" id="open-compare">COMPARE NOW</button></div>
+</body>
+</html>
