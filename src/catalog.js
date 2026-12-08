@@ -3,6 +3,7 @@
   { value: '1:24', title: 'Shelf favourite', copy: 'A balanced size for display.' },
   { value: '1:32', title: 'Easy to display', copy: 'A compact collector scale.' },
   { value: '1:36', title: 'Compact classic', copy: 'A smaller footprint on the shelf.' },
+  { value: '1:42', title: 'Mid-size display', copy: 'A balanced scale for detailed models.' },
   { value: '1:43', title: 'Collector standard', copy: 'A familiar size for collections.' },
   { value: '1:64', title: 'Pocket scale', copy: 'Small models, easy to group.' }
 ];

@@ -7,7 +7,7 @@ import { assetsDirectory, productUploadsDirectory } from './db/paths.js';
 import { getNotificationStatuses, queueConfirmationNotifications, queueNotification } from './orderNotifications.js';
 
 const imageRoot = assetsDirectory;
-const allowedScales = new Set(['1:18', '1:24', '1:32', '1:36', '1:43', '1:64']);
+const allowedScales = new Set(['1:18', '1:24', '1:32', '1:36', '1:42', '1:43', '1:64']);
 const orderStatuses = new Set(['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled']);
 const allowedTransitions = new Map([
   ['Pending', new Set(['Confirmed', 'Cancelled'])],
